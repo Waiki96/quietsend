@@ -17,7 +17,7 @@ revealing recipient or note), duplicate blocking, 7/7 tests. Honest scope:
 shielded settlement is a labelled mock handoff pending Heliax backend
 credentials; no funds move in the demo, production path documented.
 
-Links to fill at submit: Codebase [GitHub URL] · Live demo [Pages URL] ·
+Links to fill at submit: Codebase https://github.com/Waiki96/quietsend · Live demo https://waiki96.github.io/quietsend/ ·
 Video pitch [YouTube URL] · X post [status URL]
 
 ## X intro post (for @penggunacrypto, ≤280 chars, attach pitch.mp4)
