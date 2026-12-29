@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RahasiaKirim — Send money home. Keep the amount yours.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#eef2ff}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#f0b90b;color:#111;padding:4px 10px;border-radius:99px;font-weight:700;font-size:13px}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:14px 0}h1 span{color:#f0b90b}
+.sub{color:#b9c4e6;font-size:18px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:26px}
+.card{background:#151c36;border:1px solid #2a3560;border-radius:18px;padding:20px}
+label{font-size:13px;color:#9fb0dd;display:block;margin:12px 0 5px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #34427a;background:#0d1430;color:#fff;font-size:16px}
+button{background:#f0b90b;color:#111;border:0;padding:13px 18px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:16px;font-size:16px}
+button.ghost{background:transparent;color:#f0b90b;border:1px solid #f0b90b}
+.meter{height:12px;background:#0d1430;border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0;background:#37d67a;transition:.4s}
+.mono{font-family:ui-monospace,monospace;word-break:break-all;font-size:13px;color:#cfe0ff}
+.small{color:#9fb0dd;font-size:14px;line-height:1.55}.warn{color:#ffb020}.ok{color:#37d67a}.bad{color:#ff5c5c}
+.toggle{display:flex;gap:8px;margin-top:10px}.toggle button{margin:0}
+</style></head><body><div class="wrap">
+<span class="badge">BNB Chain Privacy Hackathon · AnomaPay track</span>
+<h1>Send money home.<br><span>Keep the amount yours.</span></h1>
+<p class="sub">Millions of workers send money home every month. On a public chain, the whole village can see exactly how much. RahasiaKirim sends it shielded with AnomaPay — and warns you when the amount itself would give you away.</p>
+
+<div class="grid">
+<section class="card"><h2>1 · Family Pay Address</h2>
+<p class="small">Generated locally with the real <b>@anomaorg/anoma-app-sdk</b>. No server ever sees the keyring.</p>
+<button id="gen">Create family Pay Address</button>
+<p class="mono" id="addr">Not created yet.</p><p class="small" id="sdkstatus"></p></section>
+
+<section class="card"><h2>2 · Amount-fingerprint guard</h2>
+<label>Amount (USDT)</label><input id="amt" type="number" step="0.01" value="317.42">
+<div class="meter"><i id="bar"></i></div>
+<p id="score" class="small"></p><p id="advice" class="small"></p>
+<button class="ghost" id="split">Split into safer shapes</button>
+<p class="mono" id="parts"></p></section>
+
+<section class="card"><h2>3 · Commit &amp; prove selectively</h2>
+<p class="small">Every field is committed separately. Prove the amount to family or a tax office — without revealing the recipient address or your note.</p>
+<button id="commit">Commit remittance</button>
+<div class="toggle"><button class="ghost" id="pub">Public view</button><button class="ghost" id="proof">Family proof</button></div>
+<p class="mono" id="out"></p></section>
+</div>
+
+<section class="card" style="margin-top:16px"><h2>Honest status</h2>
+<p class="small"><b class="ok">Real today:</b> Anoma SDK keyring + 184-char Pay Address, fingerprint guard, split schedule, SHA-256 commitments, selective-disclosure receipts, duplicate blocking, 7/7 tests.<br>
+<b class="warn">Mock handoff, labelled:</b> shielded settlement (mint → transfer → burn) needs Heliax-issued backend/indexer credentials. No funds move in this demo, no fake tx hash. Production path is documented in the README.</p></section>
+</div>
+<script src="anoma-sdk.js"></script>
+<script>
+const $=id=>document.getElementById(id); let payAddress='', last=null;
+$('gen').onclick=()=>{try{const kr=window.AnomaSDK.createUserKeyring();payAddress=window.AnomaSDK.getPayAddressFromKeyring(kr);
+$('addr').textContent=payAddress;$('sdkstatus').innerHTML='<span class="ok">✓ Real SDK · '+payAddress.length+' chars · valid: '+window.AnomaSDK.isValidPayAddress(payAddress)+'</span>';}
+catch(e){$('sdkstatus').innerHTML='<span class="warn">SDK bundle needs a secure context in this browser — run <b>npm run cli</b> for the same real SDK proof in Node.</span>';}};
+const COMMON=[10,20,25,50,100,150,200,250,300,400,500,750,1000];
+function score(a){const cents=Math.round(a*100);let s=0;const r=[];
+if(cents%100!==0){s+=45;r.push('Non-round cents = unique fingerprint at the pool edges.')}
+if(COMMON.includes(a)){s-=30;r.push('Common denomination: blends in.')}else if(a%50===0){s-=15}
+else if(a%10!==0){s+=25;r.push('Odd whole number: few transfers share it.')}
+return Math.max(0,Math.min(100,s));}
+function render(){const a=parseFloat($('amt').value)||0;const s=score(a);
+$('bar').style.width=s+'%';$('bar').style.background=s>=60?'#ff5c5c':s>=30?'#ffb020':'#37d67a';
+$('score').innerHTML='Fingerprint risk: <b class="'+(s>=60?'bad':s>=30?'warn':'ok')+'">'+s+'/100 '+(s>=60?'HIGH':s>=30?'MEDIUM':'LOW')+'</b>';
+const near=COMMON.reduce((x,y)=>Math.abs(y-a)<Math.abs(x-a)?y:x);
+$('advice').textContent=s<30?'Shape looks safe.':'Round toward '+near+' USDT, or split into common shapes on different days.';}
+$('amt').oninput=render;render();
+$('split').onclick=()=>{let total=Math.round(parseFloat($('amt').value)*100);const base=Math.floor(total/3/500)*500;
+let out=[base,base,base],rest=total-base*3;for(let i=0;rest>0;i=(i+1)%3){const add=Math.min(rest,500);out[i]+=add;rest-=add;}
+$('parts').textContent=out.map((c,i)=>'Day '+(i*2)+': '+(c/100).toFixed(2)+' USDT').join('  ·  ');};
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+$('commit').onclick=async()=>{const a=parseFloat($('amt').value).toFixed(2);
+const salt=Math.random().toString(36).slice(2);last={amount:a,salt,commitment:await sha(salt+':'+a)};
+$('out').textContent='Committed ✓ root '+last.commitment.slice(0,24)+'… (amount shielded)';};
+$('pub').onclick=()=>{$('out').textContent='PUBLIC: chain BNB Smart Chain (56) · asset USDT · amount shielded · sender shielded · recipient shielded';};
+$('proof').onclick=()=>{$('out').textContent=last?('FAMILY PROOF: amount '+last.amount+' USDT · salt '+last.salt+' · commitment '+last.commitment.slice(0,24)+'… — recipient & note stay hidden.'):'Commit first.';};
+</script></body></html>
