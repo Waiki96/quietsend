@@ -20,7 +20,7 @@ tests green, live GitHub Pages demo, pitch video, X post. Payroll / pay-link / a
 creator-payout angles are saturated (≥8 near-identical entries).
 
 ## Our differentiation (above that standard, not a clone)
-RahasiaKirim: family remittance (migrant-worker use case, unclaimed) + **amount-fingerprint
+QuietSend: family remittance (migrant-worker use case, unclaimed) + **amount-fingerprint
 guard** — scores linkability of the amount itself at pool edges, rounding + exact-sum split
 schedule. No visible competitor guards amount shape. Same real-SDK + honest-scope bar, 7/7 tests.
 

@@ -1,2 +1,6 @@
 node_modules/
 frames/
+frames_check/
+frames_check_v3/
+__pycache__/
+music.wav

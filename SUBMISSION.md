@@ -1,14 +1,14 @@
-# Submission pack — RahasiaKirim (AnomaPay track)
+# Submission pack — QuietSend (AnomaPay track)
 
-Title: RahasiaKirim — Send money home. Keep the amount yours.
+Title: QuietSend — Send money home. Keep the amount yours.
 Track: AnomaPay · Onchain Privacy Made Easy
 Deadline: 15 Jan 2027 23:59 UTC / 16 Jan 2027 06:59 WIB
 
 Description (HackQuest):
-RahasiaKirim is shielded family remittance on BNB Chain via AnomaPay. Workers
+QuietSend is shielded family remittance on BNB Chain via AnomaPay. Workers
 abroad send money home without publishing the amount, sender, or recipient.
 Uniquely, it guards the amount itself: a unique value like 317.42 USDT is a
-fingerprint at the shield/unshield edges, so RahasiaKirim scores fingerprint
+fingerprint at the shield/unshield edges, so QuietSend scores fingerprint
 risk, suggests common denominations, and splits remittances into common-shaped
 parts that sum exactly. Real official @anomaorg/anoma-app-sdk v2.0.1 keyring +
 184-char Pay Address generated locally, per-field SHA-256 commitments,
@@ -23,6 +23,6 @@ Video pitch [YouTube URL] · X post [status URL]
 ## X intro post (for @penggunacrypto, ≤280 chars, attach pitch.mp4)
 Send money home. Keep the amount yours. 🏠
 
-RahasiaKirim = shielded family remittance on @BNBCHAIN via AnomaPay, with an amount-fingerprint guard: 317.42 USDT gives you away, so we round/split it.
+QuietSend = shielded family remittance on @BNBCHAIN via AnomaPay, with an amount-fingerprint guard: 317.42 USDT gives you away, so we round/split it.
 
 Real Anoma SDK Pay Address, selective-disclosure receipts. #BNBChain #Privacy

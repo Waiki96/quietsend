@@ -1,14 +1,14 @@
-# RahasiaKirim — Send money home. Keep the amount yours.
+# QuietSend — Send money home. Keep the amount yours.
 
 **BNB Chain Privacy Hackathon · AnomaPay track "Onchain Privacy Made Easy" ($10,000)**
 Deadline: 15 Jan 2027 23:59 UTC = 16 Jan 2027 06:59 WIB · Submit on HackQuest
 
 Millions of workers send money home every month. On a public chain the whole
-village can see exactly how much arrived, from whom, and when. RahasiaKirim
+village can see exactly how much arrived, from whom, and when. QuietSend
 sends family remittance shielded through AnomaPay on BNB Smart Chain — and,
 uniquely, it guards the leak most privacy apps ignore: **the amount itself**.
 A unique amount like 317.42 USDT is a fingerprint at the shield/unshield
-edges. RahasiaKirim scores that risk, suggests rounding to common
+edges. QuietSend scores that risk, suggests rounding to common
 denominations, or splits the remittance into common-shaped parts across days
 that still sum exactly.
 

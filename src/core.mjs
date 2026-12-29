@@ -1,4 +1,4 @@
-// RahasiaKirim core — private family remittance on AnomaPay (BNB Chain)
+// QuietSend core — private family remittance on AnomaPay (BNB Chain)
 // Real today: amount-fingerprint guard, split schedule, SHA-256 commitments,
 // selective-disclosure receipts, duplicate blocking. Settlement is a labelled
 // mock handoff: shielded mint/transfer/burn needs Heliax backend credentials.
